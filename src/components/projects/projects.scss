@@ -61,7 +61,7 @@
       overflow: hidden;
       isolation: isolate;
       background-color: #fff;
-      background-image: url("../../assets/project-bg.jpeg");
+      background-image: url("../../assets/project-background.jpeg");
       background-position: center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -83,7 +83,7 @@
       &::before {
         z-index: 0;
         inset: -20px;
-        background-image: var(--project-image), url("../../assets/project-bg.jpeg");
+        background-image: var(--project-image), url("../../assets/project-background.jpeg");
         background-position: center;
         background-size: cover;
         background-repeat: no-repeat;

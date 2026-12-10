@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from "swiper";
 import { EffectFade } from 'swiper';
 import skillsData from "../../data/skills.json"
-import rocketImg from "../../assets/Rocket2.png"
+import rocketImg from "../../assets/rocket-2.png"
 import 'swiper/css';
 function TechStack() {
     const setCount = ()=>{

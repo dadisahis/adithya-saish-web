@@ -10,7 +10,7 @@ import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import { useNavigate } from "react-router-dom";
 import experienceData from "../../data/experience.json";
-import HeroImage5 from "../../assets/HeroImage5.jpg";
+import heroPortrait from "../../assets/hero-portrait.jpg";
 import resumeFile from "../../data/Adithya_Saish_CV_2026.pdf";
 
 function Introduction() {
@@ -71,7 +71,7 @@ function Introduction() {
               <span className="location">BASED IN INDIA / GURGAON</span>
             </div>
             <div className="hero-photo">
-              <img src={HeroImage5} alt="Adithya Saish" className="profile-img" />
+              <img src={heroPortrait} alt="Adithya Saish" className="profile-img" />
             </div>
           </div>
         </motion.div>

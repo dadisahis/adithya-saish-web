@@ -1,6 +1,5 @@
 import react from "react";
 import "./certifications.scss";
-import Azure from "../../assets/Azure.png";
 
 function Certifications(data) {
   return (
