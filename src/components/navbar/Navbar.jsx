@@ -51,12 +51,13 @@ function Navbar() {
             <Link to="/work" className={`nav-link ${isActive("/work") ? "active" : ""}`}>
               Work
             </Link>
-            <Link to="/projects" className={`nav-link ${isActive("/projects") ? "active" : ""}`}>
-              Projects
-            </Link>
             <Link to="/skills" className={`nav-link ${isActive("/skills") ? "active" : ""}`}>
               Skills
             </Link>
+            <Link to="/projects" className={`nav-link ${isActive("/projects") ? "active" : ""}`}>
+              Projects
+            </Link>
+            
           </div>
 
           {/* Theme Toggle */}

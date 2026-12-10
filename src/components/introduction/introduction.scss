@@ -2,6 +2,7 @@
 
 .editorial-intro {
   width: 100%;
+  box-sizing: border-box;
   min-height: 100vh;
   background-color: var(--bg-page);
   padding: 100px 40px 40px;
@@ -510,6 +511,10 @@
 .education-card {
   justify-content: space-between;
 
+  .education-details {
+    display: contents;
+  }
+
   .works-title {
     font-family: 'Playfair Display', serif;
     font-size: 32px;
@@ -557,10 +562,16 @@
   }
 
   .education-date {
+    display: flex;
+    align-items: center;
     font-size: 11px;
     color: var(--text-subtle);
     letter-spacing: 1px;
     margin-top: 8px;
+
+    span + span::before {
+      content: " · ";
+    }
   }
 }
 
@@ -571,12 +582,13 @@
   }
 
   .editorial-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
   }
 
   .hero-card,
   .arsenal-card,
+  .status-card,
   .works-card,
   .social-card,
   .accent-card {
@@ -588,8 +600,32 @@
     justify-content: space-between;
   }
 
+  .works-card {
+    order: 3;
+  }
+
+  .education-card {
+    order: 4;
+  }
+
+  .status-card {
+    order: 5;
+  }
+
+  .arsenal-card {
+    order: 6;
+  }
+
+  .social-card {
+    order: 7;
+  }
+
   .hero-card {
     min-height: auto;
+
+    .hero-heading-group {
+      margin-bottom: 16px;
+    }
 
     .hero-title {
 
@@ -611,51 +647,83 @@
   }
 
   .card {
-    padding: 30px;
+    min-width: 0;
+    padding: 24px;
   }
 
-  .hero-card .hero-title {
-
-    .line1,
-    .line2 {
-      font-size: 36px;
-    }
-  }
-
-  .social-card .social-icons {
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
-  }
-
-  /* Mobile Hero Layout: Photo Top, Text Bottom */
   .hero-card {
+    display: contents;
+
     .hero-content {
-      flex-direction: column-reverse;
-      gap: 0;
-    }
-
-    .hero-photo {
-      flex: none;
-      width: 100%;
-      height: 340px;
-      /* Fixed height for mobile */
-
-      .profile-img {
-        object-position: center bottom;
-        /* Adjust focus */
-      }
+      display: contents;
     }
 
     .hero-text {
-      padding: 30px 20px;
-      text-align: center;
-      align-items: center;
-      /* Center flex items */
+      order: 1;
+      gap: 24px;
+      padding: 24px;
+      text-align: left;
+      align-items: stretch;
+      background: var(--bg-card);
+
+      .hero-heading-group {
+        width: 100%;
+        align-items: flex-start;
+      }
+
+      .availability-badge {
+        display: none;
+      }
+
+      .hero-title {
+        margin-bottom: 0;
+
+        .line1 {
+          font-size: 20px;
+          margin-bottom: 0;
+        }
+
+        .line2 {
+          font-size: 36px;
+        }
+      }
 
       .hero-description {
-        margin-left: auto;
-        margin-right: auto;
+        width: 100%;
+        max-width: none;
+        font-size: 12px;
+        margin: 0 0 16px;
+      }
+    }
+
+    .hero-photo {
+      order: 2;
+      flex: none;
+      width: 100%;
+      height: clamp(220px, 70vw, 256px);
+      background: var(--bg-card);
+
+      .profile-img {
+        object-position: center center;
+      }
+    }
+  }
+
+  .education-card {
+    .education-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .education-date {
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-grid);
+      margin-top: 0;
+
+      span + span::before {
+        content: none;
       }
     }
   }

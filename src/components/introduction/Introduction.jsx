@@ -178,10 +178,15 @@ function Introduction() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
-          <span className="label">EDUCATION</span>
-          <h2 className="education-title">B.Tech. Computer &amp; Communication</h2>
-          <p className="education-school">Manipal University</p>
-          <p className="education-date">2017 - 2021 · CGPA: 8.02</p>
+          <div className="education-details">
+            <span className="label">EDUCATION</span>
+            <h2 className="education-title">B.Tech. Computer &amp; Communication</h2>
+            <p className="education-school">Manipal University</p>
+          </div>
+          <p className="education-date">
+            <span>2017 - 2021</span>
+            <span>CGPA: 8.02</span>
+          </p>
         </motion.div>
 
       </div>
