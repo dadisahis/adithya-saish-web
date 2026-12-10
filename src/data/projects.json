@@ -4,32 +4,76 @@
     "category": "SOCIAL AUDIO",
     "type": "Full Stack",
     "name": "Sangeet",
-    "description": "Real-time music discovery and live listener rooms for Spotify and Apple Music users to connect over shared tastes.",
+    "description": "Real-time music discovery and live listener rooms for Spotify and Apple Music users to connect over shared tastes. Deployed on Render.",
     "img_url": "https://raw.githubusercontent.com/dadisahis/sangeet-ui/master/images/Login%20Page.png",
     "stack": ["React", "MongoDB", "Node.js", "Express.js", "Socket.IO"],
     "github_url": "https://github.com/dadisahis/sangeet-ui/tree/e47e59a38b2acc0fde7ab990cf43d6917f376253",
-    "live_url": "https://sangeet-music.onrender.com/"
+    "live_url": "https://sangeet-music.onrender.com/",
+    "date": "Feb, 2023",
+    "is_developed":true
   },
   {
     "id": 2,
     "category": "BOOKING PLATFORM",
     "type": "MERN Stack",
     "name": "Travel.com",
-    "description": "Hotel and property booking application with multi-city search, date-range availability, guest filtering, and listing flows.",
+    "description": "Hotel and property booking application with multi-city search, date-range availability, guest filtering, and listing flows. Deployed on Render.",
     "img_url": "https://raw.githubusercontent.com/dadisahis/Travel.com/aad7fc85c295be10cd52cce2b215808fff285afb/images/Home1.png",
     "stack": ["React", "MongoDB", "Node.js", "Express.js"],
     "github_url": "https://github.com/dadisahis/Travel.com",
-    "live_url": "https://travel-com-ui.onrender.com/"
+    "live_url": "https://travel-com-ui.onrender.com/",
+    "date": "March, 2023",
+    "is_developed":true
   },
   {
     "id": 3,
     "category": "DESIGN TOOL",
     "type": "Frontend",
     "name": "Poster Generator",
-    "description": "Web application for small news agencies to compose, style, and export editorial posters with automatic palette extraction.",
+    "description": "Web application for small news agencies to compose, style, and export editorial posters with automatic palette extraction. Deployed on Vercel.",
     "img_url": "https://raw.githubusercontent.com/dadisahis/poster-generator/refs/heads/master/images/Form.PNG",
     "stack": ["React", "Material UI", "node-vibrant"],
     "github_url": "https://github.com/dadisahis/poster-generator",
-    "live_url": "https://poster-generator-nu.vercel.app/"
-  }
+    "live_url": "https://poster-generator-nu.vercel.app/",
+    "date": "May, 2023",
+    "is_developed":true
+  },
+  {
+  "id": 4,
+  "category": "ART & COMMERCE",
+  "type": "Full Stack",
+  "name": "Comic Art",
+  "description": "An online storefront showcasing comic artwork, with artist information, curated favorites, and Stripe-powered checkout.",
+  "img_url": "/assets/images/comic.png",
+  "stack": ["Next.js", "React", "Sanity", "AWS Amplify", "Stripe"],
+  "github_url": "https://github.com/dadisahis/comic-art",
+  "live_url": "",
+  "date": "June,2023",
+  "is_developed":true
+},
+{
+  "id": 5,
+  "category": "AI TOOL",
+  "type": "Full Stack",
+  "name": "RoleRadar",
+  "description": "AI-powered job discovery and matching platform that autonomously discovers relevant job opportunities, extracts structured job requirements, and evaluates them against candidate profiles using LLM-powered agents.",
+  "stack": ["Python", "OpenAI API", "Pydantic", "SQLite", "Asyncio", "Tavily"],
+  "github_url": "https://github.com/dadisahis/role-radar",
+  "live_url": "",
+  "date": "December, 2026",
+  "is_developed": false
+},
+{
+  "id": 6,
+  "category": "PERSONAL PORTFOLIO",
+  "type": "Frontend",
+  "name": "Personal Portfolio Website",
+  "description": "A responsive personal portfolio featuring work experience, skills, project showcases, dark mode, and a downloadable resume. Built with React and Sass; deployed on Render.",
+  "img_url": "",
+  "stack": ["React", "React Router", "Sass", "Material UI", "Framer Motion"],
+  "github_url": "https://github.com/dadisahis/adithya-saish-web",
+  "live_url": "https://www.adithyasaish.com/",
+  "date": "December, 2026",
+  "is_developed": true
+}
 ]

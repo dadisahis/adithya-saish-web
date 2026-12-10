@@ -56,7 +56,7 @@ function Introduction() {
                   <span className="line2">Adithya Saish</span>
                 </h1>
                 <p className="hero-description">
-                  Full Stack Developer | Backend Development | Distrubuted Systems | Emotionally Drained Chelsea Fan
+                  Generalist | Software Developer | Full Stack | Backend | Distrubuted Systems | Emotionally Drained Chelsea Fan
                 </p>
                 <a
                   className="resume-download"
