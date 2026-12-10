@@ -1,70 +1,61 @@
-# Getting Started with Create React App
+# Adithya Saish — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A personal portfolio built with React. It includes a landing page, work experience, projects, and skills, with light and dark themes.
 
-## Available Scripts
+## Getting started
 
-In the project directory, you can run:
+### Requirements
 
-### `npm start`
+- Node.js 18 or later
+- npm
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Install and run
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm install
+npm start
+```
 
-### `npm test`
+The development server runs at [http://localhost:3000](http://localhost:3000).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Available scripts
 
-### `npm run build`
+| Command | Description |
+| --- | --- |
+| `npm start` | Start the development server |
+| `npm test` | Run the tests in watch mode |
+| `npm run build` | Create an optimized production build in `build/` |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Pages
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+| Route | Content |
+| --- | --- |
+| `/` | Landing page with introduction, current role, education, tech stack, projects, contact links, and resume download |
+| `/work` | Work experience |
+| `/projects` | Project portfolio |
+| `/skills` | Skills |
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project structure
 
-### `npm run eject`
+```text
+src/
+├── Pages/                  # Route-level page components
+├── components/             # Reusable UI and page sections
+├── config/siteConfig.js    # Site metadata and social links
+├── context/                # Theme context
+├── data/                   # Portfolio content and resume PDF
+├── styles/                 # Global styles and theme variables
+└── App.js                  # Routes and app shell
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Portfolio content is stored in JSON files under `src/data/`. The downloadable resume is `src/data/Adithya_Saish_CV_2026.pdf`; replace that file or update its import in the landing page when changing the resume.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Built with
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- React and Create React App
+- React Router
+- Sass
+- Material UI icons
+- Framer Motion
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+To create a production build, run `npm run build`. The generated static files are placed in `build/`.
