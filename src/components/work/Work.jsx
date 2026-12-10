@@ -20,8 +20,6 @@ import DesktopWindowsOutlinedIcon from "@mui/icons-material/DesktopWindowsOutlin
 import SyncOutlinedIcon from "@mui/icons-material/SyncOutlined";
 import ImageSearchOutlinedIcon from "@mui/icons-material/ImageSearchOutlined";
 import RecommendOutlinedIcon from "@mui/icons-material/RecommendOutlined";
-import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
-import VerifiedOutlinedIcon from "@mui/icons-material/VerifiedOutlined";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 
 const ICON_MAP = {
@@ -170,32 +168,6 @@ function Work() {
         ))}
       </div>
 
-      {/* Education & Certifications Footer Strip */}
-      <motion.section
-        className="work-credentials-strip"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.25 }}
-      >
-        <div className="credential-card">
-          <SchoolOutlinedIcon className="credential-icon" />
-          <div>
-            <p className="credential-title">
-              Manipal University · B.Tech Computer &amp; Communication
-            </p>
-            <p className="credential-sub">2017 – 2021 · CGPA: 8.02</p>
-          </div>
-        </div>
-        <div className="credential-card">
-          <VerifiedOutlinedIcon className="credential-icon" />
-          <div>
-            <p className="credential-title">
-              Microsoft Azure Fundamentals (AZ-900)
-            </p>
-            <p className="credential-sub">Certified · Score 880 / 1000</p>
-          </div>
-        </div>
-      </motion.section>
     </div>
   );
 }

@@ -133,7 +133,7 @@
     /* Match connect links */
     font-style: italic;
     line-height: 1.1;
-    margin-bottom: 40px;
+    margin-bottom: 16px;
 
     .line1 {
       font-family: 'Playfair Display', serif;
@@ -158,7 +158,27 @@
     line-height: 1.7;
     color: var(--text-muted);
     max-width: 500px;
-    margin-bottom: 40px;
+    margin-bottom: 16px;
+  }
+
+  .resume-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--border-tag);
+    background: var(--bg-tag);
+    border-radius: 4px;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease;
+
+    &:hover {
+      color: var(--text-primary);
+      background: var(--bg-card-hover);
+    }
   }
 
   .location {
@@ -213,6 +233,28 @@
   justify-content: flex-start;
   gap: 10px;
 
+  .education-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--text-primary);
+  }
+
+  .education-school {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+
+  .education-date {
+    font-size: 11px;
+    color: var(--text-subtle);
+    letter-spacing: 1px;
+    margin-top: 8px;
+  }
+
   .role-title {
     font-family: 'Playfair Display', serif;
     font-size: 28px;
@@ -233,16 +275,70 @@
     letter-spacing: 1px;
     margin-top: 5px;
   }
+
+  .works-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  .works-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .tags {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+
+    .tag {
+      padding: 6px 14px;
+      border: 1px solid var(--border-tag);
+      background: var(--bg-tag);
+      border-radius: 4px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+  }
 }
 
 /* Selected Works Card - Top right */
 .works-card {
+  display: flex;
+  justify-content: space-between;
   grid-column: 3 / 4;
   grid-row: 1 / 2;
   background: var(--bg-card);
 
   &:hover {
     background: var(--bg-card-hover);
+  }
+
+  .role-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text-primary);
+  }
+
+  .role-company {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .role-date {
+    font-size: 12px;
+    color: var(--text-subtle);
+    letter-spacing: 1px;
+    margin-top: 5px;
   }
 
   .works-title {
@@ -411,6 +507,63 @@
   }
 }
 
+.education-card {
+  justify-content: space-between;
+
+  .works-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  .works-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .tags {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+
+    .tag {
+      padding: 6px 14px;
+      border: 1px solid var(--border-tag);
+      background: var(--bg-tag);
+      border-radius: 4px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+    }
+  }
+
+  .education-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--text-primary);
+  }
+
+  .education-school {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+
+  .education-date {
+    font-size: 11px;
+    color: var(--text-subtle);
+    letter-spacing: 1px;
+    margin-top: 8px;
+  }
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .editorial-intro {
@@ -424,12 +577,15 @@
 
   .hero-card,
   .arsenal-card,
-  .status-card,
   .works-card,
   .social-card,
   .accent-card {
     grid-column: 1 / -1;
     grid-row: auto;
+  }
+  .status-card {
+    display: flex;
+    justify-content: space-between;
   }
 
   .hero-card {

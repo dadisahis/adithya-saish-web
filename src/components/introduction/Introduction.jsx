@@ -7,9 +7,11 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import TwitterIcon from "@mui/icons-material/Twitter";
 import EmailIcon from "@mui/icons-material/Email";
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import { useNavigate } from "react-router-dom";
 import experienceData from "../../data/experience.json";
 import HeroImage5 from "../../assets/HeroImage5.jpg";
+import resumeFile from "../../data/Adithya_Saish_CV_2026.pdf";
 
 function Introduction() {
   const navigate = useNavigate();
@@ -53,10 +55,19 @@ function Introduction() {
                   <span className="line1">Hello, I'm</span>
                   <span className="line2">Adithya Saish</span>
                 </h1>
+                <p className="hero-description">
+                  Full Stack Developer | Backend Development | Distrubuted Systems | Emotionally Drained Chelsea Fan
+                </p>
+                <a
+                  className="resume-download"
+                  href={resumeFile}
+                  download="Adithya_Saish_CV_2026.pdf"
+                >
+                  <FileDownloadOutlinedIcon fontSize="small" />
+                  <span>Resume / CV</span>
+                </a>
               </div>
-              <p className="hero-description">
-                Full Stack Developer | Backend Development | Distrubuted Systems | Emotionally Drained Chelsea Fan
-              </p>
+              
               <span className="location">BASED IN INDIA / GURGAON</span>
             </div>
             <div className="hero-photo">
@@ -71,15 +82,14 @@ function Introduction() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          onClick={() => navigate('/projects')}
+          onClick={() => navigate('/work')}
         >
-          {/* <span className="label">SELECTED WORKS</span> */}
-          <h2 className="works-title">Projects</h2>
-          <p className="works-subtitle">View all projects</p>
-          <div className="tags">
-            <span className="tag">DESIGN</span>
-            <span className="tag">DEV</span>
-          </div>
+          <span className="label">CURRENT ROLE</span>
+          <span>
+          <h2 className="role-title">{currentRole.profile_name}</h2>
+          <p className="role-company">at {currentRole.company_name}</p>
+          </span>
+          <p className="role-date">{currentRole.timeline}</p>
         </motion.div>
 
         {/* Current Role Card - Middle right */}
@@ -88,12 +98,14 @@ function Introduction() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          onClick={() => navigate('/work')}
+          onClick={() => navigate('/projects')}
         >
-          <span className="label">CURRENT ROLE</span>
-          <h2 className="role-title">{currentRole.profile_name}</h2>
-          <p className="role-company">at {currentRole.company_name}</p>
-          <p className="role-date">{currentRole.timeline}</p>
+          <h2 className="works-title">Projects</h2>
+          <p className="works-subtitle">View all projects</p>
+          <div className="tags">
+            <span className="tag">DESIGN</span>
+            <span className="tag">DEV</span>
+          </div>
         </motion.div>
 
         {/* Arsenal Card - Bottom left */}
@@ -159,14 +171,17 @@ function Introduction() {
           </div>
         </motion.div>
 
-        {/* Visual Accent Card - Bottom right */}
+        {/* Education Card - Bottom right */}
         <motion.div
-          className="card accent-card"
+          className="card accent-card education-card"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
-          <span className="portfolio-year">PORTFOLIO · 2026</span>
+          <span className="label">EDUCATION</span>
+          <h2 className="education-title">B.Tech. Computer &amp; Communication</h2>
+          <p className="education-school">Manipal University</p>
+          <p className="education-date">2017 - 2021 · CGPA: 8.02</p>
         </motion.div>
 
       </div>
