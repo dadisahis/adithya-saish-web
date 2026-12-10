@@ -100,6 +100,9 @@
       cursor: pointer;
       color: var(--text-muted);
       transition: color 0.2s;
+      background: transparent;
+      border: 0;
+      padding: 0;
 
       &:hover {
         color: var(--text-primary);
@@ -116,18 +119,39 @@
 @media (max-width: 768px) {
   .navbar {
     .navbar_container {
-      padding: 0 20px;
+      padding: 0 14px;
     }
 
     .navbar_right {
+      position: static;
+      gap: 8px;
+
       .nav-links {
         display: none;
         /* Hide links on mobile */
       }
 
       .hamburger {
-        display: block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border: 1px solid var(--border-grid);
+        border-radius: 4px;
         /* Show hamburger on mobile */
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .theme-toggle {
+        width: 28px;
+        height: 28px;
+        padding: 4px;
+        border: 1px solid var(--border-grid);
+        border-radius: 4px;
       }
     }
   }

@@ -8,45 +8,173 @@
     justify-content: center;
     align-items: center;
     width: 250px;
-    /* Specific width */
     height: auto;
     padding: 20px 0;
     position: absolute;
     top: 50px;
-    /* Below hamburger */
     right: 0;
     background: var(--bg-sidebar);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     box-shadow: var(--shadow-card);
+  }
+
+  .sidebar_top {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .sidebar_item {
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text-primary);
+    width: 80%;
+    text-align: center;
+    padding: 10px 0;
+    border-radius: 4px;
+    transition: background 0.2s;
+
+    p {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    &:hover {
+      background: var(--bg-tag-hover);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar .sidebar_container {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    left: 0;
+    bottom: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    width: auto;
+    height: auto;
+    max-height: calc(100dvh - 70px);
+    padding: 0;
+    overflow-y: auto;
+    background: var(--bg-navbar);
+    border: 0;
+    border-top: 1px solid var(--border-grid);
+    border-radius: 0;
+    box-shadow: none;
 
     .sidebar_top {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .sidebar_item {
+      display: grid;
+      grid-template-columns: 16px minmax(0, 1fr) auto;
       align-items: center;
-      gap: 15px;
+      gap: 10px;
+      width: 100%;
+      min-height: 53px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-grid);
+      border-radius: 0;
+      text-align: left;
 
-      .sidebar_item {
-        cursor: pointer;
-        text-decoration: none;
+      &:hover,
+      &.active {
+        background: var(--bg-card-hover);
+      }
+
+      .sidebar_number {
+        color: var(--text-subtle);
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+
+      .sidebar_label {
+        color: var(--text-muted);
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-style: italic;
+        line-height: 1.2;
+      }
+
+      &.active .sidebar_label {
         color: var(--text-primary);
-        width: 80%;
-        text-align: center;
-        padding: 10px 0;
-        border-radius: 4px;
-        transition: background 0.2s;
+      }
 
-        p {
-          font-family: 'Playfair Display', serif;
-          font-style: italic;
-          font-size: 18px;
-          margin: 0;
+      .sidebar_detail {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        min-width: 24px;
+        color: var(--text-subtle);
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-align: right;
+        white-space: nowrap;
+
+        svg {
+          font-size: 16px;
+          color: var(--text-primary);
         }
+      }
+    }
+  }
+
+  .sidebar_footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 50px;
+    padding: 8px 12px;
+    background: var(--bg-card-hover);
+    border-top: 1px solid var(--border-grid);
+
+    .sidebar_socials {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+
+      a {
+        color: var(--text-muted);
+        font-family: "Playfair Display", serif;
+        font-size: 12px;
+        font-style: italic;
+        text-decoration: none;
 
         &:hover {
-          background: var(--bg-tag-hover);
+          color: var(--text-primary);
         }
+      }
+    }
+
+    .sidebar_cv {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border: 1px solid var(--border-grid);
+      border-radius: 4px;
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      &:hover {
+        background: var(--bg-card);
       }
     }
   }

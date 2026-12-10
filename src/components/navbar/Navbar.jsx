@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./navbar.scss";
 import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
 import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
 import Sidebar from "../sidebar/Sidebar";
@@ -75,9 +76,16 @@ function Navbar() {
           </button>
 
           {/* Hamburger - Mobile only */}
-          <div className="hamburger" onClick={() => setOpen(!open)}>
-            <MenuIcon />
-          </div>
+          <button
+            type="button"
+            className="hamburger"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={open}
+            aria-controls="mobile-route-menu"
+          >
+            {open ? <CloseIcon /> : <MenuIcon />}
+          </button>
           <Sidebar open={open} setOpen={setOpen} />
         </div>
       </div>
