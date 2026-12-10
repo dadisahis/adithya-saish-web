@@ -9,7 +9,7 @@ import EmailIcon from "@mui/icons-material/Email";
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import { useNavigate } from "react-router-dom";
 import experienceData from "../../data/experience.json";
-import ProfilePic from "../../assets/ProfilePic2.jpg";
+import HeroImage5 from "../../assets/HeroImage5.jpg";
 
 function Introduction() {
   const navigate = useNavigate();
@@ -44,43 +44,42 @@ function Introduction() {
           <div className="hero-content">
             <div className="hero-text">
               <span className="label">INTRODUCTION</span>
-              <h1 className="hero-title">
-                <span className="line1">Hello, I'm</span>
-                <span className="line2">Adithya Saish</span>
-              </h1>
+              <div className="hero-heading-group">
+                <div className="availability-badge">
+                  <span className="status-dot" aria-hidden="true" />
+                  <span>Available for new roles</span>
+                </div>
+                <h1 className="hero-title">
+                  <span className="line1">Hello, I'm</span>
+                  <span className="line2">Adithya Saish</span>
+                </h1>
+              </div>
               <p className="hero-description">
                 Full Stack Developer | Backend Development | Distrubuted Systems | Emotionally Drained Chelsea Fan
               </p>
               <span className="location">BASED IN INDIA / GURGAON</span>
             </div>
             <div className="hero-photo">
-              <img src={ProfilePic} alt="Adithya Saish" className="profile-img" />
+              <img src={HeroImage5} alt="Adithya Saish" className="profile-img" />
             </div>
           </div>
         </motion.div>
 
-        {/* Arsenal Card - Top right */}
+        {/* Selected Works Card - Top right */}
         <motion.div
-          className="card arsenal-card"
+          className="card works-card"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          onClick={() => navigate('/skills')}
+          onClick={() => navigate('/projects')}
         >
-          <span className="label">Tech Stack</span>
-          <div className="skills-columns">
-            <div className="skills-col">
-              {arsenalSkills.left.map((skill, i) => (
-                <span key={i} className="skill-item">{skill}</span>
-              ))}
-            </div>
-            <div className="skills-col">
-              {arsenalSkills.right.map((skill, i) => (
-                <span key={i} className="skill-item">{skill}</span>
-              ))}
-            </div>
+          {/* <span className="label">SELECTED WORKS</span> */}
+          <h2 className="works-title">Projects</h2>
+          <p className="works-subtitle">View all projects</p>
+          <div className="tags">
+            <span className="tag">DESIGN</span>
+            <span className="tag">DEV</span>
           </div>
-          <span className="footer-label">And more...</span>
         </motion.div>
 
         {/* Current Role Card - Middle right */}
@@ -97,21 +96,28 @@ function Introduction() {
           <p className="role-date">{currentRole.timeline}</p>
         </motion.div>
 
-        {/* Selected Works Card - Bottom left */}
+        {/* Arsenal Card - Bottom left */}
         <motion.div
-          className="card works-card"
+          className="card arsenal-card"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          onClick={() => navigate('/projects')}
+          onClick={() => navigate('/skills')}
         >
-          {/* <span className="label">SELECTED WORKS</span> */}
-          <h2 className="works-title">Projects</h2>
-          <p className="works-subtitle">View all projects</p>
-          <div className="tags">
-            <span className="tag">DESIGN</span>
-            <span className="tag">DEV</span>
+          <span className="label">Tech Stack</span>
+          <div className="skills-columns">
+            <div className="skills-col">
+              {arsenalSkills.left.map((skill, i) => (
+                <span key={i} className="skill-item">{skill}</span>
+              ))}
+            </div>
+            <div className="skills-col">
+              {arsenalSkills.right.map((skill, i) => (
+                <span key={i} className="skill-item">{skill}</span>
+              ))}
+            </div>
           </div>
+          <span className="footer-label">And more...</span>
         </motion.div>
 
         {/* Connect / Digital Footprint Card - Bottom middle */}
@@ -160,7 +166,7 @@ function Introduction() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
         >
-          {/* Dark accent card - minimal visual element */}
+          <span className="portfolio-year">PORTFOLIO · 2026</span>
         </motion.div>
 
       </div>

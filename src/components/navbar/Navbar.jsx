@@ -1,14 +1,18 @@
 import React, { useState, useEffect } from "react";
 import "./navbar.scss";
 import MenuIcon from "@mui/icons-material/Menu";
+import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
+import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
 import Sidebar from "../sidebar/Sidebar";
 import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useTheme } from "../../context/ThemeContext";
 
 function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   const scrollHandler = () => {
     if (window.scrollY > 20) {
@@ -54,6 +58,20 @@ function Navbar() {
               Skills
             </Link>
           </div>
+
+          {/* Theme Toggle */}
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          >
+            {theme === "light" ? (
+              <DarkModeOutlinedIcon className="theme-icon" />
+            ) : (
+              <LightModeOutlinedIcon className="theme-icon" />
+            )}
+          </button>
 
           {/* Hamburger - Mobile only */}
           <div className="hamburger" onClick={() => setOpen(!open)}>

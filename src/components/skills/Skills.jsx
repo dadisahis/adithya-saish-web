@@ -1,127 +1,143 @@
 import React from "react";
 import "./skills.scss";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import DnsOutlinedIcon from "@mui/icons-material/DnsOutlined";
+import CloudOutlinedIcon from "@mui/icons-material/CloudOutlined";
+import StorageOutlinedIcon from "@mui/icons-material/StorageOutlined";
+import CodeOutlinedIcon from "@mui/icons-material/CodeOutlined";
+import DevicesOutlinedIcon from "@mui/icons-material/DevicesOutlined";
+import PsychologyOutlinedIcon from "@mui/icons-material/PsychologyOutlined";
 
-// Import generic logos or use paths
-const frontendLogo = "/react.png"; // Placeholder path, adjust if needed
-const backendLogo = "/node.png";   // Placeholder path
-const cloudLogo = "/aws.png";      // Placeholder path
+const SKILL_SECTIONS = [
+  {
+    id: "backend",
+    eyebrow: "01 · PRIMARY FOCUS",
+    title: "Backend",
+    description:
+      "Architecting high-throughput APIs, distributed microservices, event-driven pipelines, and fine-grained RBAC authentication systems.",
+    tagsLabel: "CORE CAPABILITIES",
+    tags: [
+      "FastAPI",
+      "REST APIs",
+      "Microservices",
+      "Event-driven",
+      "RBAC / Auth",
+      "AWS Lambda",
+      "Azure Functions",
+    ],
+    variant: "featured",
+    Icon: DnsOutlinedIcon,
+  },
+  {
+    id: "cloud",
+    eyebrow: "02 · INFRASTRUCTURE",
+    title: "Cloud & DevOps",
+    description:
+      "Multi-cloud serverless workloads, containerization, and automated CI/CD delivery pipelines.",
+    tags: [
+      "AWS (Lambda, S3, MSK, EventBridge)",
+      "Azure",
+      "GCP (AutoML, Vision)",
+      "Docker",
+      "Git",
+      "CI/CD",
+    ],
+    variant: "muted",
+    Icon: CloudOutlinedIcon,
+  },
+  {
+    id: "data",
+    eyebrow: "03 · PIPELINES",
+    title: "Data & Messaging",
+    description:
+      "Relational warehousing, sub-second search indexing, and async event streaming.",
+    tags: ["PostgreSQL", "AWS Redshift", "Elasticsearch", "Kafka / AWS MSK"],
+    variant: "surface",
+    Icon: StorageOutlinedIcon,
+  },
+  {
+    id: "languages",
+    eyebrow: "04 · CORE",
+    title: "Languages",
+    description: "Services, web apps, and analytical queries.",
+    tags: ["Python", "JavaScript", "TypeScript", "SQL"],
+    variant: "surface",
+    Icon: CodeOutlinedIcon,
+  },
+  {
+    id: "frontend",
+    eyebrow: "05 · INTERFACE",
+    title: "Frontend",
+    description:
+      "Interactive BI dashboards, custom reporting builders, and responsive web applications.",
+    tags: ["Next.js", "React.js", "Redux", "Tailwind", "SASS"],
+    variant: "surface",
+    Icon: DevicesOutlinedIcon,
+  },
+  {
+    id: "ai",
+    eyebrow: "06 · AI & WORKFLOW",
+    title: "AI Tooling",
+    description:
+      "LLM report summarization, natural-language data querying, and AI-assisted engineering.",
+    tags: ["Claude Code", "GitHub Copilot", "AWS Bedrock"],
+    variant: "muted",
+    Icon: PsychologyOutlinedIcon,
+  },
+];
 
 function Skills() {
-    const navigate = useNavigate();
+  return (
+    <div className="skills-page-container">
+      <motion.div
+        className="skills-header"
+        initial={{ opacity: 0, y: -16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <h1>My Skills</h1>
+        <p>Technical stack &amp; engineering capabilities</p>
+      </motion.div>
 
-    const skillsData = [
-        {
-            id: 1,
-            type: "frontend",
-            title: "Frontend",
-            hp: "120 HP",
-            image: process.env.PUBLIC_URL + "/frontend/react.png", // Using React logo as main image
-            description: "Specializes in building responsive and interactive user interfaces.",
-            skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "JavaScript", "Redux", "Material UI"],
-            weakness: "IE Internet Explorer",
-            resistance: "Pixel Perfection",
-            retreat: "Coffee"
-        },
-        {
-            id: 2,
-            type: "backend",
-            title: "Backend",
-            hp: "150 HP",
-            image: process.env.PUBLIC_URL + "/backend/python.png", // Using Node logo
-            description: "Expert in server-side logic, databases, and API integration.",
-            skills: ["Node.js", "Express", "FastAPI", "Python", "Django", "PostgreSQL", "Redshift", "REST APIs"],
-            weakness: "Spaghetti Code",
-            resistance: "High Load",
-            retreat: "Docs"
-        },
-        {
-            id: 3,
-            type: "cloud",
-            title: "Cloud",
-            hp: "100 HP",
-            image: process.env.PUBLIC_URL + "/backend/aws.png", // Using AWS logo
-            description: "Proficient in deploying and managing scalable cloud infrastructure.",
-            skills: ["AWS", "Lambda", "S3", "Docker", "Kubernetes", "CI/CD", "Microservices"],
-            weakness: "Downtime",
-            resistance: "Scaling",
-            retreat: "Logs"
-        }
-    ];
-
-    return (
-        <div className="skills-page-container">
-
-
-            <motion.div
-                className="skills-header"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
+      <div className="skills-bento-grid">
+        {SKILL_SECTIONS.map((section, index) => {
+          const IconComponent = section.Icon;
+          return (
+            <motion.section
+              key={section.id}
+              className={`skill-bento-card skill-${section.id} variant-${section.variant}`}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: index * 0.06 }}
             >
-                <h1>My Skills</h1>
-                <p>Choose your fighter.</p>
-            </motion.div>
+              <div className="card-top">
+                <div className="card-meta">
+                  <span className="eyebrow">{section.eyebrow}</span>
+                  <IconComponent className="section-icon" />
+                </div>
+                <h2 className="section-title">{section.title}</h2>
+                <p className="section-description">{section.description}</p>
+              </div>
 
-            <div className="cards-container">
-                {skillsData.map((card, index) => (
-                    <motion.div
-                        className={`pokemon-card ${card.type}`}
-                        key={card.id}
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: index * 0.2 }}
-                        whileHover={{ scale: 1.05, rotateY: 10, zIndex: 10 }}
-                    >
-                        <div className="card-inner">
-                            <div className="card-header">
-                                <span className="name">{card.title}</span>
-                                <span className="hp">{card.hp}</span>
-                            </div>
-
-                            <div className="card-image-container">
-                                <img src={card.image} alt={card.title} className="main-image" />
-                            </div>
-
-                            <div className="card-info">
-                                <div className="types">
-                                    <span className="type-badge">{card.type}</span>
-                                </div>
-                                <p className="description">{card.description}</p>
-
-                                <div className="moves-list">
-                                    <div className="move-label">Moves (Skills):</div>
-                                    <div className="skills-tags">
-                                        {card.skills.map((skill, i) => (
-                                            <span key={i} className="skill-tag">{skill}</span>
-                                        ))}
-                                    </div>
-                                </div>
-
-                                <div className="stats-row">
-                                    <div className="stat">
-                                        <span className="label">Weakness</span>
-                                        <span className="value">{card.weakness}</span>
-                                    </div>
-                                    <div className="stat">
-                                        <span className="label">Resistance</span>
-                                        <span className="value">{card.resistance}</span>
-                                    </div>
-                                    <div className="stat">
-                                        <span className="label">Retreat</span>
-                                        <span className="value">{card.retreat}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="holo-overlay"></div>
-                    </motion.div>
-                ))}
-            </div>
-        </div>
-    );
+              <div className="card-bottom">
+                <div className="divider" />
+                {section.tagsLabel && (
+                  <span className="tags-label">{section.tagsLabel}</span>
+                )}
+                <div className="tags-list">
+                  {section.tags.map((tag) => (
+                    <span key={tag} className="skill-pill">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </motion.section>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 export default Skills;

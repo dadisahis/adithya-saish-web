@@ -3,73 +3,155 @@
     "id": 3,
     "company_name": "American Express GBT",
     "profile_name": "Engineer-2",
+    "logo": "/logos/gbt-logo.jpeg",
     "year": "2023",
-    "timeline": "September 2023 - Present",
-    "location": "Gurgaon, India",
+    "timeline": "Sep 2023 – Present",
+    "location": "Gurugram, India",
+    "isCurrent": true,
+    "duration": "Current",
+    "badge": {
+      "icon": "workspace_premium",
+      "text": "Power Performer Award (2024)"
+    },
     "stack": [
-      "Next.js",
-      "Fast API",
       "Python",
-      "Postgres",
-      "AWS",
-      "Kafka",
+      "FastAPI",
+      "Next.js",
+      "PostgreSQL",
       "Redshift",
-      "Tableau",
-      "Embedding"
+      "Kafka / MSK",
+      "AWS Lambda",
+      "Tableau"
+    ],
+    "metrics": [
+      { "value": "80% faster", "label": "Reporting engine" },
+      { "value": "128K → 1M+", "label": "Async export rows" },
+      { "value": "< 5 min", "label": "Self-serve BI build" },
+      { "value": "10K+ / mo", "label": "Queries & 5K+ exports" }
     ],
     "experience": [
-      "Developing a modern analytics platform in collaboration with product and design teams, enabling users to create dashboards and reports in under 5 minutes, replacing legacy BI tools and enhancing decision-making.",
-      "Leading the development of a core reporting module with features such as custom report creation, query generation, and advanced access management, resulting in 80% faster performance and enhanced downloads (128k to 1M records).",
-      "Designed and implemented scalable, event-driven microservices for notifications and data exports using cloud-native technologies like AWS MSK (Kafka) and Lambda.",
-      "Led the creation of administrative and access management tools, integrating User Management and RBAC for secure platform operations.",
-      "Built automation tools to streamline presentation generation, reducing a manual process from weeks to under 15 minutes by integrating real-time Redshift data.",
-      "Received the Power Performer Award (2024) for contributions to team success and innovation."
+      {
+        "icon": "analytics",
+        "text": "Developing a modern self-serve BI analytics platform (Python, FastAPI, PostgreSQL, Redshift) in collaboration with product and design teams, enabling users to create dashboards and reports in under 5 minutes and handling 10K+ queries and 5K+ exports monthly."
+      },
+      {
+        "icon": "bolt",
+        "text": "Leading development of the core enterprise reporting engine—dynamic query generation, advanced filtering, and RBAC—resulting in 80% faster performance and scaling downloads from 128K to 1M+ records."
+      },
+      {
+        "icon": "hub",
+        "text": "Designed and implemented scalable, event-driven microservices for multipart S3 exports, dashboard downloads, and email notifications using Kafka (AWS MSK), consumer/worker Lambdas, and EventBridge schedules."
+      },
+      {
+        "icon": "admin_panel_settings",
+        "text": "Built the Next.js reporting experience (Tableau embedding, library management) and a comprehensive Admin & RBAC module governing 400+ visualizations, 45 templates, and 800+ custom reports."
+      },
+      {
+        "icon": "auto_awesome",
+        "text": "Built LLM report summarization and Talk with Data (Plan-Query-Narrate) POCs, plus production QBR automation integrating real-time Redshift data to cut preparation from weeks to under 15 minutes."
+      },
+      {
+        "icon": "workspace_premium",
+        "text": "Received the Power Performer Award (2024) for contributions to team success and innovation; use Claude Code daily for design, debugging, tests (85%+ coverage), and service/UI migrations."
+      }
     ]
   },
   {
     "id": 2,
-    "company_name": "Accenture",
+    "company_name": "Accenture Solutions Pvt Ltd",
     "profile_name": "Application Development Analyst",
+    "logo": "/logos/accenture-logo.jpeg",
     "year": "2021",
-    "timeline": "July 2021 - Present",
-    "location": "Bangalore, India",
+    "timeline": "Jul 2021 – Aug 2023",
+    "location": "Gurugram, India",
+    "isCurrent": false,
+    "duration": "2 yrs 2 mos",
+    "badge": {
+      "icon": "trending_up",
+      "text": "Fast-track promotion within 1 year"
+    },
     "stack": [
-      "python",
-      "react",
-      "mongoDb",
-      "node.js",
-      "express.js",
-      "socket.io"
+      "React",
+      "TypeScript",
+      "Python",
+      "Azure Functions",
+      "Azure Kubernetes",
+      "Azure SQL",
+      "Cosmos DB",
+      "GCP AutoML & Vision"
+    ],
+    "metrics": [
+      { "value": "3–5h → <5m", "label": "Artwork automation" },
+      { "value": "$1000s saved", "label": "Client legal fees" },
+      { "value": "< 1 year", "label": "Fast-track promotion" }
     ],
     "experience": [
-      "Developed and deployed a full-stack web application that automated a 3-5 hour process to under 5 minutes, helping clients save thousands of dollars in legal fees by ensuring data accuracy.",
-      "Developed UI/UX features using modern frontend technologies and hosted on Azure App Service.",
-      "Developed backend APIs using Python in Azure Functions framework, hosted on Azure Kubernetes, integrating with Azure SQL, Cosmos DB, and GCP Vision API.",
-      "Trained and integrated multi-class object detection models using GCP AutoML into production environments.",
-      "Fast-tracked promoted within 1 year and recognized multiple times for key contributions to the project."
+      {
+        "icon": "timer",
+        "text": "Developed and deployed a full-stack web application that automated a 3–5 hour manual process to under 5 minutes, helping clients save thousands of dollars in legal fees by ensuring artwork data accuracy."
+      },
+      {
+        "icon": "devices",
+        "text": "Developed UI/UX features using React and TypeScript, hosted and scaled on Azure App Service."
+      },
+      {
+        "icon": "cloud_sync",
+        "text": "Built Python backend APIs in the Azure Functions framework, hosted on Azure Kubernetes Service (AKS), integrating with Azure SQL, Cosmos DB, and GCP Vision API."
+      },
+      {
+        "icon": "center_focus_strong",
+        "text": "Trained and integrated multi-class object detection models using GCP AutoML into production environments."
+      },
+      {
+        "icon": "military_tech",
+        "text": "Fast-tracked promoted within 1 year and recognized multiple times for key contributions to the project."
+      }
     ]
   },
   {
     "id": 1,
     "company_name": "Superbolter",
-    "profile_name": "Software Developer Internship",
+    "profile_name": "SDE Intern",
+    "logo": "/logos/bolter-logo.jpeg",
     "year": "2020",
-    "timeline": "June 2020 - July 2021",
-    "location": "Bangalore, India",
+    "timeline": "Jun 2020 – Jul 2021",
+    "location": "India",
+    "isCurrent": false,
+    "duration": "1 yr 2 mos",
     "stack": [
-      "python",
-      "react",
-      "mongoDb",
-      "node.js",
-      "express.js",
-      "socket.io"
+      "AWS Lambda",
+      "API Gateway",
+      "Elasticsearch",
+      "Google Vision AI",
+      "VGG16",
+      "Python"
+    ],
+    "metrics": [
+      { "value": "< 1 sec", "label": "Search latency" },
+      { "value": "10K+ items", "label": "Indexed catalog" },
+      { "value": "Top 5", "label": "Visual match results" }
     ],
     "experience": [
-      "Set up the complete backend flow for a search and filter system to improve product discovery for thousands of users.",
-      "Developed a desktop application for local directory image search.",
-      "Established data ingestion pipelines for periodic catalog updates.",
-      "Implemented a multiple object detection and recommendation system to suggest visually similar products.",
-      "Set up a recommendation engine to help users explore relevant products based on their preferences."
+      {
+        "icon": "search",
+        "text": "Set up the complete backend flow for a search and multi-select filter system using AWS Lambda, API Gateway, and Elasticsearch across 10K+ products (< 1s response) to improve product discovery for thousands of users."
+      },
+      {
+        "icon": "desktop_windows",
+        "text": "Developed a desktop application for local directory image search to streamline visual asset lookup."
+      },
+      {
+        "icon": "sync",
+        "text": "Established automated data ingestion pipelines for periodic catalog updates and search index synchronization."
+      },
+      {
+        "icon": "image_search",
+        "text": "Implemented a multiple object detection and recommendation system using Google Vision AI and VGG16 feature extraction to retrieve the top 5 visually similar products via cosine similarity in Elasticsearch vector search."
+      },
+      {
+        "icon": "recommend",
+        "text": "Set up a recommendation engine to help users explore relevant products based on their preferences."
+      }
     ]
   }
 ]

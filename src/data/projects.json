@@ -1,28 +1,34 @@
 [
   {
     "id": 1,
+    "category": "SOCIAL AUDIO",
+    "type": "Full Stack",
     "name": "Sangeet",
-    "description": "Ever wished for a way to connect with fellow listeners in spotify or apple music. Well this app can do that 😉",
+    "description": "Real-time music discovery and live listener rooms for Spotify and Apple Music users to connect over shared tastes.",
     "img_url": "https://raw.githubusercontent.com/dadisahis/sangeet-ui/master/images/Login%20Page.png",
-    "stack": ["react", "mongoDb", "node.js", "express.js", "socket.io"],
+    "stack": ["React", "MongoDB", "Node.js", "Express.js", "Socket.IO"],
     "github_url": "https://github.com/dadisahis/sangeet-ui/tree/e47e59a38b2acc0fde7ab990cf43d6917f376253",
     "live_url": "https://sangeet-music.onrender.com/"
   },
   {
     "id": 2,
+    "category": "BOOKING PLATFORM",
+    "type": "MERN Stack",
     "name": "Travel.com",
-    "description": "This is a MERN stack web-app inspired from booking.com.",
+    "description": "Hotel and property booking application with multi-city search, date-range availability, guest filtering, and listing flows.",
     "img_url": "https://raw.githubusercontent.com/dadisahis/Travel.com/aad7fc85c295be10cd52cce2b215808fff285afb/images/Home1.png",
-    "stack": ["react", "mongoDb", "node.js", "express.js"],
+    "stack": ["React", "MongoDB", "Node.js", "Express.js"],
     "github_url": "https://github.com/dadisahis/Travel.com",
     "live_url": "https://travel-com-ui.onrender.com/"
   },
   {
     "id": 3,
+    "category": "DESIGN TOOL",
+    "type": "Frontend",
     "name": "Poster Generator",
-    "description": "This is a web app which generates simple posters for small news agencies",
+    "description": "Web application for small news agencies to compose, style, and export editorial posters with automatic palette extraction.",
     "img_url": "https://raw.githubusercontent.com/dadisahis/poster-generator/refs/heads/master/images/Form.PNG",
-    "stack": ["react", "material-ui","node-vibrant"],
+    "stack": ["React", "Material UI", "node-vibrant"],
     "github_url": "https://github.com/dadisahis/poster-generator",
     "live_url": "https://poster-generator-nu.vercel.app/"
   }

@@ -2,74 +2,88 @@ import React from "react";
 import "./projects.scss";
 import projectsData from "../../data/projects.json";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import GitHubIcon from "@mui/icons-material/GitHub";
-import LaunchIcon from '@mui/icons-material/Launch';
+import CodeIcon from "@mui/icons-material/Code";
+import NorthEastIcon from "@mui/icons-material/NorthEast";
 
 function Projects() {
-    const navigate = useNavigate();
+  return (
+    <div className="projects-page-container">
+      <motion.div
+        className="projects-header"
+        initial={{ opacity: 0, y: -16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <h1>Projects</h1>
+        <p>A collection of my recent work</p>
+      </motion.div>
 
-    return (
-        <div className="projects-page-container">
-
-
-            <motion.div
-                className="projects-header"
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
+      <div className="projects-bento-grid">
+        {projectsData.map((project, index) => {
+          const numberLabel = String(index + 1).padStart(2, "0");
+          return (
+            <motion.article
+              className="project-bento-card"
+              key={project.id}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
             >
-                <h1>Projects</h1>
-                <p>A collection of my recent work.</p>
-            </motion.div>
+              <div className="project-preview">
+                <img
+                  src={project.img_url}
+                  alt={`${project.name} preview`}
+                  loading="lazy"
+                />
+              </div>
 
-            <div className="projects-stack">
-                {projectsData.map((project, index) => (
-                    <div
-                        className="project-card-wrapper"
-                        key={project.id}
-                        style={{ top: `calc(100px + ${index * 20}px)` }} // Staggered sticky top
-                    >
-                        <motion.div
-                            className="project-card"
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.5 }}
-                            viewport={{ once: true }}
-                        >
-                            <div className="card-glass">
-                                <div className="project-image">
-                                    <img src={project.img_url} alt={project.name} />
-                                    <div className="image-overlay"></div>
-                                </div>
-                                <div className="project-info">
-                                    <div className="info-header">
-                                        <h2>{project.name}</h2>
-                                        <div className="links">
-                                            <a href={project.github_url} target="_blank" rel="noreferrer" title="View Code">
-                                                <GitHubIcon />
-                                            </a>
-                                            <a href={project.live_url} target="_blank" rel="noreferrer" title="Live Demo">
-                                                <LaunchIcon />
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <p className="description">{project.description}</p>
-                                    <p className="stack-label">TECH STACK</p>
-                                    <div className="tech-stack">
-                                        {project.stack.map((tech, i) => (
-                                            <span key={i} className="tech-tag">{tech}</span>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
+              <div className="project-body">
+                <div className="project-meta">
+                  <span className="eyebrow">
+                    {numberLabel} · {project.category}
+                  </span>
+                  <span className="project-type">{project.type}</span>
+                </div>
+
+                <h2 className="project-title">{project.name}</h2>
+                <p className="project-description">{project.description}</p>
+
+                <div className="project-tags">
+                  {project.stack.map((tech) => (
+                    <span key={tech} className="tech-pill">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="project-actions">
+                  <a
+                    href={project.github_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="github-link"
+                  >
+                    <CodeIcon className="action-icon" />
+                    <span>GitHub</span>
+                  </a>
+
+                  <a
+                    href={project.live_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="live-demo-btn"
+                  >
+                    <span>Live Demo</span>
+                    <NorthEastIcon className="action-icon" />
+                  </a>
+                </div>
+              </div>
+            </motion.article>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 export default Projects;

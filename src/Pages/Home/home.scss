@@ -4,7 +4,8 @@
   align-items: center;
   flex-direction: column;
   overflow-y: auto;
-  background-color: #0a0a0a;
+  background-color: var(--bg-page);
+  transition: background-color 0.3s ease;
 
   .home_container {
     display: flex;

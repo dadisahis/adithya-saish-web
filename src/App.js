@@ -6,7 +6,6 @@ import ProjectsPage from "./Pages/Projects/ProjectsPage";
 import SkillsPage from "./Pages/Skills/SkillsPage";
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from "./components/navbar/Navbar";
-import Footer from "./components/footer/Footer";
 import './styles/global.css';
 
 function App() {
@@ -21,7 +20,6 @@ function App() {
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/skills" element={<SkillsPage />} />
         </Routes>
-        <Footer />
       </BrowserRouter>
     </ThemeProvider>
   );

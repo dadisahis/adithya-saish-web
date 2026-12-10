@@ -3,11 +3,12 @@
 .editorial-intro {
   width: 100%;
   min-height: 100vh;
-  background-color: #0a0a0a;
+  background-color: var(--bg-page);
   padding: 100px 40px 40px;
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  transition: background-color 0.3s ease;
 }
 
 .editorial-grid {
@@ -17,14 +18,14 @@
   gap: 1px;
   width: 100%;
   max-width: 1400px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--border-color);
+  border: 1px var(--border-grid-style) var(--border-grid);
   border-radius: 8px;
   overflow: hidden;
 }
 
 .card {
-  background: #0a0a0a;
+  background: var(--bg-card);
   padding: 40px;
   display: flex;
   flex-direction: column;
@@ -32,14 +33,14 @@
   transition: background 0.3s ease;
 
   &:hover {
-    background: #111;
+    background: var(--bg-card-hover);
   }
 
   .label {
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 2px;
-    color: rgba(255, 255, 255, 0.5);
+    color: var(--text-subtle);
     margin-bottom: 20px;
     text-transform: uppercase;
   }
@@ -51,7 +52,7 @@
   grid-row: 1 / 3;
   padding: 0;
   /* No padding for full-bleed photo */
-  min-height: 500px;
+  min-height: 560px;
   overflow: hidden;
 
   .hero-content {
@@ -69,19 +70,60 @@
     padding: 50px;
   }
 
+  .hero-heading-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    margin-bottom: 12px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(22, 163, 74, 0.12);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    color: #15803d;
+
+    [data-theme="dark"] & {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      flex-shrink: 0;
+
+      [data-theme="dark"] & {
+        background: #4ade80;
+      }
+    }
+  }
+
   .hero-photo {
     flex: 0 0 33.33%;
     /* 1/3 of the card width */
     height: auto;
     /* Let flex stretch handle height */
     position: relative;
+    overflow: hidden;
     /* No margin needed as parent padding is 0 */
 
     .profile-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center top;
+      object-position: center bottom;
     }
   }
 
@@ -98,7 +140,7 @@
       display: block;
       font-size: 48px;
       /* Smaller intro */
-      color: rgba(255, 255, 255, 0.8);
+      color: var(--text-secondary);
       margin-bottom: 10px;
     }
 
@@ -107,14 +149,14 @@
       display: block;
       font-size: 68px;
       /* Name */
-      color: #fff;
+      color: var(--text-primary);
     }
   }
 
   .hero-description {
     font-size: 16px;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--text-muted);
     max-width: 500px;
     margin-bottom: 40px;
   }
@@ -122,15 +164,20 @@
   .location {
     font-size: 11px;
     letter-spacing: 2px;
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--text-subtle);
   }
 }
 
-/* Arsenal Card - Top right */
+/* Arsenal Card - Bottom left */
 .arsenal-card {
-  grid-column: 3 / 4;
-  grid-row: 1 / 2;
+  grid-column: 1 / 2;
+  grid-row: 3 / 4;
   justify-content: space-between;
+  background: var(--bg-works-card);
+
+  &:hover {
+    background: var(--bg-works-card-hover);
+  }
 
   .skills-columns {
     display: flex;
@@ -147,14 +194,14 @@
 
   .skill-item {
     font-size: 15px;
-    color: #fff;
+    color: var(--text-primary);
     font-weight: 400;
   }
 
   .footer-label {
     font-size: 10px;
     letter-spacing: 2px;
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--text-subtle);
     margin-top: auto;
   }
 }
@@ -171,42 +218,45 @@
     font-size: 28px;
     font-style: italic;
     font-weight: 400;
-    color: #fff;
+    color: var(--text-primary);
   }
 
   .role-company {
     font-size: 14px;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--text-muted);
     line-height: 1.6;
   }
 
   .role-date {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.4);
+    color: var(--text-subtle);
     letter-spacing: 1px;
     margin-top: 5px;
   }
 }
 
-/* Selected Works Card - Bottom left */
+/* Selected Works Card - Top right */
 .works-card {
-  grid-column: 1 / 2;
-  grid-row: 3 / 4;
-  background: #1a1f1a;
-  /* Muted olive/green accent */
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+  background: var(--bg-card);
+
+  &:hover {
+    background: var(--bg-card-hover);
+  }
 
   .works-title {
     font-family: 'Playfair Display', serif;
     font-size: 32px;
     font-style: italic;
     font-weight: 400;
-    color: #fff;
+    color: var(--text-primary);
     margin-bottom: 8px;
   }
 
   .works-subtitle {
     font-size: 14px;
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--text-muted);
     margin-bottom: 20px;
   }
 
@@ -217,11 +267,12 @@
 
     .tag {
       padding: 6px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid var(--border-tag);
+      background: var(--bg-tag);
       border-radius: 4px;
       font-size: 11px;
       letter-spacing: 1px;
-      color: rgba(255, 255, 255, 0.7);
+      color: var(--text-muted);
     }
   }
 }
@@ -230,18 +281,17 @@
 .social-card {
   grid-column: 2 / 3;
   grid-row: 3 / 4;
-  background: #fdfbf7 !important;
-  color: #0a0a0a;
+  background: var(--bg-social-card) !important;
+  color: var(--text-social-primary);
   justify-content: space-between;
   padding: 30px;
 
   &:hover {
-    background: #fdfbf7 !important;
+    background: var(--bg-social-card) !important;
   }
 
   .label {
-    color: rgba(10, 10, 10, 0.5);
-    /* Use dark text for label */
+    color: var(--text-social-muted);
   }
 
   .links-list {
@@ -257,7 +307,7 @@
       align-items: center;
       gap: 5px;
       text-decoration: none;
-      color: #0a0a0a;
+      color: var(--text-social-primary);
       transition: opacity 0.2s;
 
       &:hover {
@@ -286,7 +336,7 @@
     .divider {
       width: 100%;
       height: 1px;
-      background: rgba(10, 10, 10, 0.1);
+      background: var(--border-social-divider);
       margin-bottom: 20px;
     }
 
@@ -294,7 +344,7 @@
       display: block;
       font-size: 10px;
       letter-spacing: 2px;
-      color: rgba(10, 10, 10, 0.5);
+      color: var(--text-social-muted);
       margin-bottom: 5px;
       text-transform: uppercase;
     }
@@ -307,7 +357,7 @@
       .email-link {
         font-size: 14px;
         font-weight: 500;
-        color: #0a0a0a;
+        color: var(--text-social-primary);
         text-decoration: none;
 
         &:hover {
@@ -319,22 +369,22 @@
         background: transparent;
         border: none;
         cursor: pointer;
-        color: rgba(10, 10, 10, 0.5);
+        color: var(--text-social-muted);
         display: flex;
         align-items: center;
         position: relative;
         transition: color 0.2s;
 
         &:hover {
-          color: #0a0a0a;
+          color: var(--text-social-primary);
         }
 
         .copied-tooltip {
           position: absolute;
           top: -25px;
           right: 0;
-          background: #0a0a0a;
-          color: #fff;
+          background: var(--text-social-primary);
+          color: var(--bg-social-card);
           font-size: 10px;
           padding: 4px 8px;
           border-radius: 4px;
@@ -349,8 +399,16 @@
 .accent-card {
   grid-column: 3 / 4;
   grid-row: 3 / 4;
-  background: #1a1a1a;
+  background: var(--bg-card);
   min-height: 200px;
+  justify-content: flex-end;
+
+  .portfolio-year {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-subtle);
+    text-transform: uppercase;
+  }
 }
 
 /* Responsive */
@@ -424,11 +482,11 @@
     .hero-photo {
       flex: none;
       width: 100%;
-      height: 300px;
+      height: 340px;
       /* Fixed height for mobile */
 
       .profile-img {
-        object-position: center 20%;
+        object-position: center bottom;
         /* Adjust focus */
       }
     }

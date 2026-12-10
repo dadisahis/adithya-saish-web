@@ -1,270 +1,283 @@
 .skills-page-container {
-    min-height: 100vh;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--bg-page);
+  transition: background-color 0.3s ease;
+  padding: 105px 40px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .skills-header {
+    text-align: center;
+    margin-bottom: 48px;
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    p {
+      font-size: 11px;
+      color: var(--text-subtle);
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+    }
+  }
+
+  .skills-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 1px;
     width: 100%;
-    background-color: #0a0a0a;
-    padding: 40px 20px;
+    max-width: 1200px;
+    background: var(--border-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .skill-bento-card {
+    padding: 32px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    position: relative;
-    overflow-x: hidden;
+    justify-content: space-between;
+    gap: 28px;
+    transition: background-color 0.25s ease;
 
-    /* Background Gradient Effect */
-    &::before {
-        content: '';
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 800px;
-        height: 800px;
-        background: radial-gradient(circle, rgba(138, 43, 226, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
-        filter: blur(80px);
-        z-index: 0;
-        pointer-events: none;
-    }
-
-    .back-button {
-        position: absolute;
-        top: 30px;
-        left: 30px;
+    .card-top {
+      .card-meta {
         display: flex;
         align-items: center;
-        gap: 8px;
-        color: #aaa;
-        cursor: pointer;
-        font-size: 14px;
-        z-index: 20;
-        transition: color 0.2s;
+        justify-content: space-between;
+        margin-bottom: 20px;
 
-        &:hover {
-            color: #fff;
+        .eyebrow {
+          font-size: 10px;
+          font-weight: 500;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          color: var(--text-subtle);
         }
+
+        .section-icon {
+          font-size: 18px;
+          color: var(--text-subtle);
+        }
+      }
+
+      .section-title {
+        font-family: 'Playfair Display', serif;
+        font-size: 28px;
+        font-style: italic;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 12px;
+        line-height: 1.2;
+      }
+
+      .section-description {
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: var(--text-muted);
+      }
     }
 
-    .skills-header {
-        text-align: center;
-        margin-bottom: 60px;
-        z-index: 10;
-        margin-top: 40px;
+    .card-bottom {
+      margin-top: auto;
 
-        h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 56px;
-            font-style: italic;
-            font-weight: 500;
-            color: #fff;
-            margin-bottom: 10px;
-        }
-
-        p {
-            font-size: 14px;
-            color: rgba(255, 255, 255, 0.5);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-    }
-
-    .cards-container {
-        display: flex;
-        justify-content: center;
-        gap: 40px;
-        flex-wrap: wrap;
-        z-index: 10;
+      .divider {
         width: 100%;
-        max-width: 1200px;
-        padding-bottom: 60px;
+        height: 1px;
+        background: var(--border-color);
+        margin-bottom: 18px;
+      }
 
-        .pokemon-card {
-            width: 320px;
-            height: 520px;
-            background: #1a1a1a;
-            border-radius: 20px;
-            position: relative;
-            padding: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            transition: all 0.3s ease;
-            cursor: pointer;
-            overflow: hidden;
+      .tags-label {
+        display: block;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-subtle);
+        margin-bottom: 12px;
+      }
 
-            /* Card Type Borders */
-            &.frontend {
-                border: 8px solid #4facfe;
-                background: linear-gradient(135deg, #1a1a1a 0%, #0d1a26 100%);
-            }
+      .tags-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
 
-            &.backend {
-                border: 8px solid #43e97b;
-                background: linear-gradient(135deg, #1a1a1a 0%, #0d2613 100%);
-            }
-
-            &.cloud {
-                border: 8px solid #fa709a;
-                background: linear-gradient(135deg, #1a1a1a 0%, #260d15 100%);
-            }
-
-            .card-inner {
-                width: 100%;
-                height: 100%;
-                background: rgba(255, 255, 255, 0.05);
-                border-radius: 12px;
-                display: flex;
-                flex-direction: column;
-                padding: 10px;
-
-                .card-header {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    margin-bottom: 10px;
-                    padding: 0 5px;
-
-                    .name {
-                        font-weight: 700;
-                        color: #fff;
-                        font-size: 16px;
-                    }
-
-                    .hp {
-                        color: #ff4d4d;
-                        font-weight: 700;
-                        font-size: 14px;
-                    }
-                }
-
-                .card-image-container {
-                    width: 100%;
-                    height: 160px;
-                    background: rgba(0, 0, 0, 0.3);
-                    border: 2px solid rgba(255, 255, 255, 0.1);
-                    border-radius: 8px;
-                    margin-bottom: 15px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
-
-                    .main-image {
-                        width: 80px;
-                        height: 80px;
-                        object-fit: contain;
-                        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
-                    }
-                }
-
-                .card-info {
-                    flex: 1;
-                    display: flex;
-                    flex-direction: column;
-
-                    .types {
-                        margin-bottom: 10px;
-                        text-align: center;
-
-                        .type-badge {
-                            background: rgba(255, 255, 255, 0.1);
-                            padding: 4px 12px;
-                            border-radius: 12px;
-                            font-size: 12px;
-                            color: #ccc;
-                            text-transform: uppercase;
-                            letter-spacing: 1px;
-                        }
-                    }
-
-                    .description {
-                        font-size: 12px;
-                        color: #aaa;
-                        font-style: italic;
-                        margin-bottom: 15px;
-                        text-align: center;
-                        line-height: 1.4;
-                    }
-
-                    .moves-list {
-                        flex: 1;
-                        background: rgba(0, 0, 0, 0.2);
-                        border-radius: 8px;
-                        padding: 10px;
-                        margin-bottom: 10px;
-
-                        .move-label {
-                            font-size: 12px;
-                            color: #888;
-                            margin-bottom: 8px;
-                            text-transform: uppercase;
-                        }
-
-                        .skills-tags {
-                            display: flex;
-                            flex-wrap: wrap;
-                            gap: 6px;
-
-                            .skill-tag {
-                                font-size: 11px;
-                                color: #fff;
-                                background: rgba(255, 255, 255, 0.1);
-                                padding: 3px 8px;
-                                border-radius: 4px;
-                            }
-                        }
-                    }
-
-                    .stats-row {
-                        display: flex;
-                        justify-content: space-between;
-                        border-top: 1px solid rgba(255, 255, 255, 0.1);
-                        padding-top: 8px;
-
-                        .stat {
-                            display: flex;
-                            flex-direction: column;
-                            align-items: center;
-
-                            .label {
-                                font-size: 10px;
-                                color: #666;
-                            }
-
-                            .value {
-                                font-size: 11px;
-                                color: #ccc;
-                            }
-                        }
-                    }
-                }
-            }
-
-            /* Holo Effect */
-            .holo-overlay {
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                border-radius: 20px;
-                background: linear-gradient(105deg,
-                        transparent 20%,
-                        rgba(255, 255, 255, 0.1) 25%,
-                        transparent 30%);
-                opacity: 0;
-                transition: opacity 0.3s;
-                pointer-events: none;
-                mix-blend-mode: overlay;
-            }
-
-            &:hover .holo-overlay {
-                opacity: 1;
-            }
-        }
+      .skill-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 11px;
+        border-radius: 4px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-card);
+        font-size: 12px;
+        color: var(--text-secondary);
+        line-height: 1.2;
+      }
     }
+
+    &.variant-surface {
+      background: var(--bg-card);
+
+      &:hover {
+        background: var(--bg-card-hover);
+      }
+    }
+
+    &.variant-muted {
+      background: var(--bg-works-card);
+
+      &:hover {
+        background: var(--bg-works-card-hover);
+      }
+    }
+
+    &.variant-featured {
+      background: var(--bg-social-card);
+      color: var(--text-social-primary);
+
+      .card-top {
+        .card-meta {
+          .eyebrow,
+          .section-icon {
+            color: var(--text-social-muted);
+          }
+        }
+
+        .section-title {
+          color: var(--text-social-primary);
+          font-size: 38px;
+        }
+
+        .section-description {
+          color: var(--text-social-muted);
+          max-width: 380px;
+        }
+      }
+
+      .card-bottom {
+        .divider {
+          background: var(--border-social-divider);
+        }
+
+        .tags-label {
+          color: var(--text-social-muted);
+        }
+
+        .skill-pill {
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid var(--border-social-divider);
+          color: var(--text-social-primary);
+
+          [data-theme="dark"] & {
+            background: rgba(10, 10, 10, 0.05);
+          }
+        }
+      }
+    }
+  }
+
+  /* Grid placement matching editorial bento layout */
+  .skill-backend {
+    grid-column: 1 / 6;
+    grid-row: 1 / 3;
+    padding: 36px;
+  }
+
+  .skill-cloud {
+    grid-column: 6 / 13;
+    grid-row: 1 / 2;
+  }
+
+  .skill-data {
+    grid-column: 6 / 10;
+    grid-row: 2 / 3;
+  }
+
+  .skill-languages {
+    grid-column: 10 / 13;
+    grid-row: 2 / 3;
+  }
+
+  .skill-frontend {
+    grid-column: 1 / 8;
+    grid-row: 3 / 4;
+  }
+
+  .skill-ai {
+    grid-column: 8 / 13;
+    grid-row: 3 / 4;
+  }
 }
 
-@media (max-width: 768px) {
-    .skills-page-container {
-        .cards-container {
-            flex-direction: column;
-            align-items: center;
-        }
+@media (max-width: 1024px) {
+  .skills-page-container {
+    padding: 95px 20px 50px;
+
+    .skills-bento-grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto;
     }
+
+    .skill-backend {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    .skill-cloud,
+    .skill-data,
+    .skill-languages,
+    .skill-frontend,
+    .skill-ai {
+      grid-column: auto;
+      grid-row: auto;
+    }
+
+    .skill-ai {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@media (max-width: 680px) {
+  .skills-page-container {
+    padding: 90px 15px 40px;
+
+    .skills-header {
+      margin-bottom: 32px;
+
+      h1 {
+        font-size: 40px;
+      }
+    }
+
+    .skills-bento-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .skill-bento-card {
+      padding: 24px;
+    }
+
+    .skill-backend,
+    .skill-cloud,
+    .skill-data,
+    .skill-languages,
+    .skill-frontend,
+    .skill-ai {
+      grid-column: 1 / -1;
+    }
+  }
 }

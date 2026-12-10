@@ -4,12 +4,13 @@
   width: 100%;
   padding: 40px 0;
   margin-top: auto;
-  background: #0a0a0a;
+  background: var(--bg-page);
+  transition: background-color 0.3s ease;
 
   hr {
     border: 0;
     height: 1px;
-    background: #3f3e3e;
+    background: var(--border-color);
     margin-bottom: 30px;
     width: 100%;
     margin-left: auto;
@@ -26,7 +27,7 @@
 
     .footer_left {
       p {
-        color: rgba(255, 255, 255, 0.6);
+        color: var(--text-muted);
         font-family: 'Playfair Display', serif;
         font-size: 16px;
         font-style: italic;
@@ -40,18 +41,18 @@
       gap: 20px;
 
       .icon {
-        color: rgba(255, 255, 255, 0.5);
+        color: var(--text-muted);
         transition: all 0.2s ease;
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 8px;
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.05);
+        background: var(--bg-icon);
 
         &:hover {
-          color: #fff;
-          background: rgba(255, 255, 255, 0.1);
+          color: var(--text-primary);
+          background: var(--bg-icon-hover);
           transform: translateY(-2px);
         }
       }

@@ -15,10 +15,10 @@
     top: 50px;
     /* Below hamburger */
     right: 0;
-    background: #111;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-card);
 
     .sidebar_top {
       display: flex;
@@ -30,7 +30,7 @@
       .sidebar_item {
         cursor: pointer;
         text-decoration: none;
-        color: #fff;
+        color: var(--text-primary);
         width: 80%;
         text-align: center;
         padding: 10px 0;
@@ -45,7 +45,7 @@
         }
 
         &:hover {
-          background: rgba(255, 255, 255, 0.1);
+          background: var(--bg-tag-hover);
         }
       }
     }
